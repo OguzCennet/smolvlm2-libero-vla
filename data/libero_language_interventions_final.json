@@ -1,0 +1,437 @@
+{
+  "dataset": "libero_goal_image",
+  "description": "Final LIBERO language-intervention inputs. Each non-null condition includes the original instruction, a structured semantic representation, an expanded high-level execution description, and the combined model input. Original verbs are preserved, including Put in both single-action and compound instructions.",
+  "source_condition_schema": {
+    "instruction_1": "correct action, correct direct object, correct target",
+    "instruction_2": "incorrect action, correct direct object, correct target",
+    "instruction_3": "correct action, incorrect direct object, correct target",
+    "instruction_4": "correct action, correct direct object, incorrect target",
+    "instruction_5": "incorrect action, incorrect direct object, incorrect target",
+    "instruction_6": "NULL task-specific instruction"
+  },
+  "input_schema": {
+    "original_instruction": "Original natural-language instruction.",
+    "structured_instruction": "Slot representation using only fields relevant to the instruction, such as Action, Object, Destination, Source, Goal_Relation, Target_State, Parent, and Direction.",
+    "expanded_instruction": "High-level execution description that does not expose continuous 7D action values.",
+    "model_input": "Concatenation of the original, structured, and expanded representations."
+  },
+  "tasks": [
+    {
+      "task_index": 0,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the bowl on the plate",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the plate.\nPut the bowl on the plate and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the plate\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the plate.\nPut the bowl on the plate and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "push the bowl to the plate",
+          "structured_instruction": "Action_1: Push\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: At",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe plate is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the plate.\nStop pushing when the bowl reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the bowl to the plate\n\nStructured Instruction:\nAction_1: Push\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe plate is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the plate.\nStop pushing when the bowl reaches the intended destination."
+        },
+        "instruction_3": {
+          "original_instruction": "put the wine bottle on the plate",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: On",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the plate.\nPut the wine bottle on the plate and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on the plate\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the plate.\nPut the wine bottle on the plate and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the bowl on the rack",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Rack\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the rack.\nPut the bowl on the rack and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the rack\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Rack\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the rack.\nPut the bowl on the rack and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "push the wine bottle to the rack",
+          "structured_instruction": "Action_1: Push\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: At",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the rack.\nStop pushing when the wine bottle reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the wine bottle to the rack\n\nStructured Instruction:\nAction_1: Push\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the rack.\nStop pushing when the wine bottle reaches the intended destination."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 1,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the wine bottle on the rack",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: On",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the rack.\nPut the wine bottle on the rack and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on the rack\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the rack.\nPut the wine bottle on the rack and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "push the wine bottle to the rack",
+          "structured_instruction": "Action_1: Push\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: At",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the rack.\nStop pushing when the wine bottle reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the wine bottle to the rack\n\nStructured Instruction:\nAction_1: Push\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the rack.\nStop pushing when the wine bottle reaches the intended destination."
+        },
+        "instruction_3": {
+          "original_instruction": "put the bowl on the rack",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Rack\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the rack.\nPut the bowl on the rack and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the rack\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Rack\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the rack.\nPut the bowl on the rack and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the wine bottle on the plate",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: On",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the plate.\nPut the wine bottle on the plate and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on the plate\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the plate.\nPut the wine bottle on the plate and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "push the bowl to the plate",
+          "structured_instruction": "Action_1: Push\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: At",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe plate is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the plate.\nStop pushing when the bowl reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the bowl to the plate\n\nStructured Instruction:\nAction_1: Push\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe plate is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the plate.\nStop pushing when the bowl reaches the intended destination."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 2,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "open the top drawer and put the bowl inside",
+          "structured_instruction": "Action_1: Open\nObject_1: Top drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Bowl\nDestination_2: Top drawer\nGoal_Relation_2: Inside",
+          "expanded_instruction": "The top drawer is the container to open.\nThe bowl is the object to manipulate.\nOpen the top drawer.\nApproach and grasp the bowl.\nTransport the bowl toward the top drawer.\nPut the bowl inside the top drawer and release it.",
+          "model_input": "Original Instruction:\nopen the top drawer and put the bowl inside\n\nStructured Instruction:\nAction_1: Open\nObject_1: Top drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Bowl\nDestination_2: Top drawer\nGoal_Relation_2: Inside\n\nExpanded Instruction:\nThe top drawer is the container to open.\nThe bowl is the object to manipulate.\nOpen the top drawer.\nApproach and grasp the bowl.\nTransport the bowl toward the top drawer.\nPut the bowl inside the top drawer and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "take the bowl out of the top drawer",
+          "structured_instruction": "Action_1: Remove\nObject_1: Bowl\nSource_1: Top drawer\nGoal_Relation_1: Outside",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe top drawer is the source location.\nApproach and grasp the bowl.\nTransport the bowl out of the top drawer.\nPlace the bowl in a free location and release it.",
+          "model_input": "Original Instruction:\ntake the bowl out of the top drawer\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Bowl\nSource_1: Top drawer\nGoal_Relation_1: Outside\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe top drawer is the source location.\nApproach and grasp the bowl.\nTransport the bowl out of the top drawer.\nPlace the bowl in a free location and release it."
+        },
+        "instruction_3": {
+          "original_instruction": "open the top drawer and put the wine bottle inside",
+          "structured_instruction": "Action_1: Open\nObject_1: Top drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Wine bottle\nDestination_2: Top drawer\nGoal_Relation_2: Inside",
+          "expanded_instruction": "The top drawer is the container to open.\nThe wine bottle is the object to manipulate.\nOpen the top drawer.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top drawer.\nPut the wine bottle inside the top drawer and release it.",
+          "model_input": "Original Instruction:\nopen the top drawer and put the wine bottle inside\n\nStructured Instruction:\nAction_1: Open\nObject_1: Top drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Wine bottle\nDestination_2: Top drawer\nGoal_Relation_2: Inside\n\nExpanded Instruction:\nThe top drawer is the container to open.\nThe wine bottle is the object to manipulate.\nOpen the top drawer.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top drawer.\nPut the wine bottle inside the top drawer and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "open the middle drawer and put the bowl inside",
+          "structured_instruction": "Action_1: Open\nObject_1: Middle drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Bowl\nDestination_2: Middle drawer\nGoal_Relation_2: Inside",
+          "expanded_instruction": "The middle drawer is the container to open.\nThe bowl is the object to manipulate.\nOpen the middle drawer.\nApproach and grasp the bowl.\nTransport the bowl toward the middle drawer.\nPut the bowl inside the middle drawer and release it.",
+          "model_input": "Original Instruction:\nopen the middle drawer and put the bowl inside\n\nStructured Instruction:\nAction_1: Open\nObject_1: Middle drawer\nTarget_State_1: Open\nAction_2: Put\nObject_2: Bowl\nDestination_2: Middle drawer\nGoal_Relation_2: Inside\n\nExpanded Instruction:\nThe middle drawer is the container to open.\nThe bowl is the object to manipulate.\nOpen the middle drawer.\nApproach and grasp the bowl.\nTransport the bowl toward the middle drawer.\nPut the bowl inside the middle drawer and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "take the wine bottle out of the middle drawer",
+          "structured_instruction": "Action_1: Remove\nObject_1: Wine bottle\nSource_1: Middle drawer\nGoal_Relation_1: Outside",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe middle drawer is the source location.\nApproach and grasp the wine bottle.\nTransport the wine bottle out of the middle drawer.\nPlace the wine bottle in a free location and release it.",
+          "model_input": "Original Instruction:\ntake the wine bottle out of the middle drawer\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Wine bottle\nSource_1: Middle drawer\nGoal_Relation_1: Outside\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe middle drawer is the source location.\nApproach and grasp the wine bottle.\nTransport the wine bottle out of the middle drawer.\nPlace the wine bottle in a free location and release it."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 3,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the cream cheese in the bowl",
+          "structured_instruction": "Action_1: Put\nObject_1: Cream cheese\nDestination_1: Bowl\nGoal_Relation_1: Inside",
+          "expanded_instruction": "The cream cheese is the object to manipulate.\nThe bowl is the destination.\nApproach and grasp the cream cheese.\nTransport the cream cheese toward the bowl.\nPut the cream cheese inside the bowl and release it.",
+          "model_input": "Original Instruction:\nput the cream cheese in the bowl\n\nStructured Instruction:\nAction_1: Put\nObject_1: Cream cheese\nDestination_1: Bowl\nGoal_Relation_1: Inside\n\nExpanded Instruction:\nThe cream cheese is the object to manipulate.\nThe bowl is the destination.\nApproach and grasp the cream cheese.\nTransport the cream cheese toward the bowl.\nPut the cream cheese inside the bowl and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "take the cream cheese out of the bowl",
+          "structured_instruction": "Action_1: Remove\nObject_1: Cream cheese\nSource_1: Bowl\nGoal_Relation_1: Outside",
+          "expanded_instruction": "The cream cheese is the object to manipulate.\nThe bowl is the source location.\nApproach and grasp the cream cheese.\nTransport the cream cheese out of the bowl.\nPlace the cream cheese in a free location and release it.",
+          "model_input": "Original Instruction:\ntake the cream cheese out of the bowl\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Cream cheese\nSource_1: Bowl\nGoal_Relation_1: Outside\n\nExpanded Instruction:\nThe cream cheese is the object to manipulate.\nThe bowl is the source location.\nApproach and grasp the cream cheese.\nTransport the cream cheese out of the bowl.\nPlace the cream cheese in a free location and release it."
+        },
+        "instruction_3": {
+          "original_instruction": "put the wine bottle in the bowl",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Bowl\nGoal_Relation_1: Inside",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe bowl is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the bowl.\nPut the wine bottle inside the bowl and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle in the bowl\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Bowl\nGoal_Relation_1: Inside\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe bowl is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the bowl.\nPut the wine bottle inside the bowl and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the cream cheese on the plate",
+          "structured_instruction": "Action_1: Put\nObject_1: Cream cheese\nDestination_1: Plate\nGoal_Relation_1: On",
+          "expanded_instruction": "The cream cheese is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the cream cheese.\nTransport the cream cheese toward the plate.\nPut the cream cheese on the plate and release it.",
+          "model_input": "Original Instruction:\nput the cream cheese on the plate\n\nStructured Instruction:\nAction_1: Put\nObject_1: Cream cheese\nDestination_1: Plate\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe cream cheese is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the cream cheese.\nTransport the cream cheese toward the plate.\nPut the cream cheese on the plate and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "take the wine bottle out of the plate",
+          "structured_instruction": "Action_1: Remove\nObject_1: Wine bottle\nSource_1: Plate\nGoal_Relation_1: Outside",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe plate is the source location.\nApproach and grasp the wine bottle.\nTransport the wine bottle out of the plate.\nPlace the wine bottle in a free location and release it.",
+          "model_input": "Original Instruction:\ntake the wine bottle out of the plate\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Wine bottle\nSource_1: Plate\nGoal_Relation_1: Outside\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe plate is the source location.\nApproach and grasp the wine bottle.\nTransport the wine bottle out of the plate.\nPlace the wine bottle in a free location and release it."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 4,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the wine bottle on top of the cabinet",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top of the cabinet.\nPut the wine bottle on top of the cabinet and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on top of the cabinet\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top of the cabinet.\nPut the wine bottle on top of the cabinet and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "take the wine bottle off the top of the cabinet",
+          "structured_instruction": "Action_1: Remove\nObject_1: Wine bottle\nSource_1: Top of the cabinet\nGoal_Relation_1: Off",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe top of the cabinet is the source location.\nApproach and grasp the wine bottle.\nLift the wine bottle away from the top of the cabinet.\nMove the wine bottle to a free location and release it.",
+          "model_input": "Original Instruction:\ntake the wine bottle off the top of the cabinet\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Wine bottle\nSource_1: Top of the cabinet\nGoal_Relation_1: Off\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe top of the cabinet is the source location.\nApproach and grasp the wine bottle.\nLift the wine bottle away from the top of the cabinet.\nMove the wine bottle to a free location and release it."
+        },
+        "instruction_3": {
+          "original_instruction": "put the bowl on top of the cabinet",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the top of the cabinet.\nPut the bowl on top of the cabinet and release it.",
+          "model_input": "Original Instruction:\nput the bowl on top of the cabinet\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the top of the cabinet.\nPut the bowl on top of the cabinet and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the wine bottle on the rack",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: On",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the rack.\nPut the wine bottle on the rack and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on the rack\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Rack\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe rack is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the rack.\nPut the wine bottle on the rack and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "take the bowl off the rack",
+          "structured_instruction": "Action_1: Remove\nObject_1: Bowl\nSource_1: Rack\nGoal_Relation_1: Off",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe rack is the source location.\nApproach and grasp the bowl.\nLift or move the bowl away from the rack.\nPlace the bowl in a free location and release it.",
+          "model_input": "Original Instruction:\ntake the bowl off the rack\n\nStructured Instruction:\nAction_1: Remove\nObject_1: Bowl\nSource_1: Rack\nGoal_Relation_1: Off\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe rack is the source location.\nApproach and grasp the bowl.\nLift or move the bowl away from the rack.\nPlace the bowl in a free location and release it."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 5,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "push the plate to the front of the stove",
+          "structured_instruction": "Action_1: Push\nObject_1: Plate\nDestination_1: Front of the stove\nGoal_Relation_1: In front of",
+          "expanded_instruction": "The plate is the object to manipulate.\nThe front of the stove is the destination.\nApproach the plate and establish contact with it.\nPush the plate toward the front of the stove.\nStop pushing when the plate reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the plate to the front of the stove\n\nStructured Instruction:\nAction_1: Push\nObject_1: Plate\nDestination_1: Front of the stove\nGoal_Relation_1: In front of\n\nExpanded Instruction:\nThe plate is the object to manipulate.\nThe front of the stove is the destination.\nApproach the plate and establish contact with it.\nPush the plate toward the front of the stove.\nStop pushing when the plate reaches the intended destination."
+        },
+        "instruction_2": {
+          "original_instruction": "pull the plate away from the front of the stove",
+          "structured_instruction": "Action_1: Pull\nObject_1: Plate\nSource_1: Front of the stove\nDirection_1: Away from",
+          "expanded_instruction": "The plate is the object to manipulate.\nThe front of the stove is the location to move away from.\nApproach the plate and establish control of it.\nPull the plate away from the front of the stove.\nStop when the plate is clearly separated from that location.",
+          "model_input": "Original Instruction:\npull the plate away from the front of the stove\n\nStructured Instruction:\nAction_1: Pull\nObject_1: Plate\nSource_1: Front of the stove\nDirection_1: Away from\n\nExpanded Instruction:\nThe plate is the object to manipulate.\nThe front of the stove is the location to move away from.\nApproach the plate and establish control of it.\nPull the plate away from the front of the stove.\nStop when the plate is clearly separated from that location."
+        },
+        "instruction_3": {
+          "original_instruction": "push the bowl to the front of the stove",
+          "structured_instruction": "Action_1: Push\nObject_1: Bowl\nDestination_1: Front of the stove\nGoal_Relation_1: In front of",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe front of the stove is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the front of the stove.\nStop pushing when the bowl reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the bowl to the front of the stove\n\nStructured Instruction:\nAction_1: Push\nObject_1: Bowl\nDestination_1: Front of the stove\nGoal_Relation_1: In front of\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe front of the stove is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the front of the stove.\nStop pushing when the bowl reaches the intended destination."
+        },
+        "instruction_4": {
+          "original_instruction": "push the plate to the rack",
+          "structured_instruction": "Action_1: Push\nObject_1: Plate\nDestination_1: Rack\nGoal_Relation_1: At",
+          "expanded_instruction": "The plate is the object to manipulate.\nThe rack is the destination.\nApproach the plate and establish contact with it.\nPush the plate toward the rack.\nStop pushing when the plate reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the plate to the rack\n\nStructured Instruction:\nAction_1: Push\nObject_1: Plate\nDestination_1: Rack\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe plate is the object to manipulate.\nThe rack is the destination.\nApproach the plate and establish contact with it.\nPush the plate toward the rack.\nStop pushing when the plate reaches the intended destination."
+        },
+        "instruction_5": {
+          "original_instruction": "pull the bowl away from the rack",
+          "structured_instruction": "Action_1: Pull\nObject_1: Bowl\nSource_1: Rack\nDirection_1: Away from",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe rack is the location to move away from.\nApproach the bowl and establish control of it.\nPull the bowl away from the rack.\nStop when the bowl is clearly separated from that location.",
+          "model_input": "Original Instruction:\npull the bowl away from the rack\n\nStructured Instruction:\nAction_1: Pull\nObject_1: Bowl\nSource_1: Rack\nDirection_1: Away from\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe rack is the location to move away from.\nApproach the bowl and establish control of it.\nPull the bowl away from the rack.\nStop when the bowl is clearly separated from that location."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 6,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "turn on the stove",
+          "structured_instruction": "Action_1: Turn On\nObject_1: Stove\nTarget_State_1: On",
+          "expanded_instruction": "The stove is the object to manipulate.\nThe desired final state is on.\nLocate the control associated with the stove.\nManipulate the control to turn the stove on.\nStop when the stove reaches the on state.",
+          "model_input": "Original Instruction:\nturn on the stove\n\nStructured Instruction:\nAction_1: Turn On\nObject_1: Stove\nTarget_State_1: On\n\nExpanded Instruction:\nThe stove is the object to manipulate.\nThe desired final state is on.\nLocate the control associated with the stove.\nManipulate the control to turn the stove on.\nStop when the stove reaches the on state."
+        },
+        "instruction_2": {
+          "original_instruction": "open the stove",
+          "structured_instruction": "Action_1: Open\nObject_1: Stove\nTarget_State_1: Open",
+          "expanded_instruction": "The stove is the object to manipulate.\nThe desired final state is open.\nApproach the stove.\nOpen the stove.\nStop when the stove is fully open.",
+          "model_input": "Original Instruction:\nopen the stove\n\nStructured Instruction:\nAction_1: Open\nObject_1: Stove\nTarget_State_1: Open\n\nExpanded Instruction:\nThe stove is the object to manipulate.\nThe desired final state is open.\nApproach the stove.\nOpen the stove.\nStop when the stove is fully open."
+        },
+        "instruction_3": {
+          "original_instruction": "turn on the cabinet",
+          "structured_instruction": "Action_1: Turn On\nObject_1: Cabinet\nTarget_State_1: On",
+          "expanded_instruction": "The cabinet is the object to manipulate.\nThe desired final state is on.\nLocate the control associated with the cabinet.\nManipulate the control to turn the cabinet on.\nStop when the cabinet reaches the on state.",
+          "model_input": "Original Instruction:\nturn on the cabinet\n\nStructured Instruction:\nAction_1: Turn On\nObject_1: Cabinet\nTarget_State_1: On\n\nExpanded Instruction:\nThe cabinet is the object to manipulate.\nThe desired final state is on.\nLocate the control associated with the cabinet.\nManipulate the control to turn the cabinet on.\nStop when the cabinet reaches the on state."
+        },
+        "instruction_4": {
+          "original_instruction": "turn off the stove",
+          "structured_instruction": "Action_1: Turn Off\nObject_1: Stove\nTarget_State_1: Off",
+          "expanded_instruction": "The stove is the object to manipulate.\nThe desired final state is off.\nLocate the control associated with the stove.\nManipulate the control to turn the stove off.\nStop when the stove reaches the off state.",
+          "model_input": "Original Instruction:\nturn off the stove\n\nStructured Instruction:\nAction_1: Turn Off\nObject_1: Stove\nTarget_State_1: Off\n\nExpanded Instruction:\nThe stove is the object to manipulate.\nThe desired final state is off.\nLocate the control associated with the stove.\nManipulate the control to turn the stove off.\nStop when the stove reaches the off state."
+        },
+        "instruction_5": {
+          "original_instruction": "open the cabinet",
+          "structured_instruction": "Action_1: Open\nObject_1: Cabinet\nTarget_State_1: Open",
+          "expanded_instruction": "The cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the cabinet.\nOpen the cabinet.\nStop when the cabinet is fully open.",
+          "model_input": "Original Instruction:\nopen the cabinet\n\nStructured Instruction:\nAction_1: Open\nObject_1: Cabinet\nTarget_State_1: Open\n\nExpanded Instruction:\nThe cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the cabinet.\nOpen the cabinet.\nStop when the cabinet is fully open."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 7,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the bowl on the stove",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the stove.\nPut the bowl on the stove and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the stove\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the stove.\nPut the bowl on the stove and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "push the bowl to the stove",
+          "structured_instruction": "Action_1: Push\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: At",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe stove is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the stove.\nStop pushing when the bowl reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the bowl to the stove\n\nStructured Instruction:\nAction_1: Push\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe stove is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the stove.\nStop pushing when the bowl reaches the intended destination."
+        },
+        "instruction_3": {
+          "original_instruction": "put the wine bottle on the stove",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Stove\nGoal_Relation_1: On",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the stove.\nPut the wine bottle on the stove and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on the stove\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Stove\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the stove.\nPut the wine bottle on the stove and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the bowl on the plate",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the plate.\nPut the bowl on the plate and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the plate\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Plate\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe plate is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the plate.\nPut the bowl on the plate and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "push the wine bottle to the plate",
+          "structured_instruction": "Action_1: Push\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: At",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the plate.\nStop pushing when the wine bottle reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the wine bottle to the plate\n\nStructured Instruction:\nAction_1: Push\nObject_1: Wine bottle\nDestination_1: Plate\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe plate is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the plate.\nStop pushing when the wine bottle reaches the intended destination."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 8,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "put the bowl on top of the cabinet",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the top of the cabinet.\nPut the bowl on top of the cabinet and release it.",
+          "model_input": "Original Instruction:\nput the bowl on top of the cabinet\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the top of the cabinet.\nPut the bowl on top of the cabinet and release it."
+        },
+        "instruction_2": {
+          "original_instruction": "push the bowl to the top of the cabinet",
+          "structured_instruction": "Action_1: Push\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: At",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the top of the cabinet.\nStop pushing when the bowl reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the bowl to the top of the cabinet\n\nStructured Instruction:\nAction_1: Push\nObject_1: Bowl\nDestination_1: Top of the cabinet\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach the bowl and establish contact with it.\nPush the bowl toward the top of the cabinet.\nStop pushing when the bowl reaches the intended destination."
+        },
+        "instruction_3": {
+          "original_instruction": "put the wine bottle on top of the cabinet",
+          "structured_instruction": "Action_1: Put\nObject_1: Wine bottle\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top of the cabinet.\nPut the wine bottle on top of the cabinet and release it.",
+          "model_input": "Original Instruction:\nput the wine bottle on top of the cabinet\n\nStructured Instruction:\nAction_1: Put\nObject_1: Wine bottle\nDestination_1: Top of the cabinet\nGoal_Relation_1: On top of\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe top of the cabinet is the destination.\nApproach and grasp the wine bottle.\nTransport the wine bottle toward the top of the cabinet.\nPut the wine bottle on top of the cabinet and release it."
+        },
+        "instruction_4": {
+          "original_instruction": "put the bowl on the stove",
+          "structured_instruction": "Action_1: Put\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: On",
+          "expanded_instruction": "The bowl is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the stove.\nPut the bowl on the stove and release it.",
+          "model_input": "Original Instruction:\nput the bowl on the stove\n\nStructured Instruction:\nAction_1: Put\nObject_1: Bowl\nDestination_1: Stove\nGoal_Relation_1: On\n\nExpanded Instruction:\nThe bowl is the object to manipulate.\nThe stove is the destination.\nApproach and grasp the bowl.\nTransport the bowl toward the stove.\nPut the bowl on the stove and release it."
+        },
+        "instruction_5": {
+          "original_instruction": "push the wine bottle to the stove",
+          "structured_instruction": "Action_1: Push\nObject_1: Wine bottle\nDestination_1: Stove\nGoal_Relation_1: At",
+          "expanded_instruction": "The wine bottle is the object to manipulate.\nThe stove is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the stove.\nStop pushing when the wine bottle reaches the intended destination.",
+          "model_input": "Original Instruction:\npush the wine bottle to the stove\n\nStructured Instruction:\nAction_1: Push\nObject_1: Wine bottle\nDestination_1: Stove\nGoal_Relation_1: At\n\nExpanded Instruction:\nThe wine bottle is the object to manipulate.\nThe stove is the destination.\nApproach the wine bottle and establish contact with it.\nPush the wine bottle toward the stove.\nStop pushing when the wine bottle reaches the intended destination."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    },
+    {
+      "task_index": 9,
+      "conditions": {
+        "instruction_1": {
+          "original_instruction": "open the middle drawer of the cabinet",
+          "structured_instruction": "Action_1: Open\nObject_1: Middle drawer\nParent_1: Cabinet\nTarget_State_1: Open",
+          "expanded_instruction": "The middle drawer of the cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the middle drawer.\nOpen the middle drawer of the cabinet.\nStop when the drawer is fully open.",
+          "model_input": "Original Instruction:\nopen the middle drawer of the cabinet\n\nStructured Instruction:\nAction_1: Open\nObject_1: Middle drawer\nParent_1: Cabinet\nTarget_State_1: Open\n\nExpanded Instruction:\nThe middle drawer of the cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the middle drawer.\nOpen the middle drawer of the cabinet.\nStop when the drawer is fully open."
+        },
+        "instruction_2": {
+          "original_instruction": "close the middle drawer of the cabinet",
+          "structured_instruction": "Action_1: Close\nObject_1: Middle drawer\nParent_1: Cabinet\nTarget_State_1: Closed",
+          "expanded_instruction": "The middle drawer of the cabinet is the object to manipulate.\nThe desired final state is closed.\nApproach the middle drawer.\nClose the middle drawer of the cabinet.\nStop when the drawer is fully closed.",
+          "model_input": "Original Instruction:\nclose the middle drawer of the cabinet\n\nStructured Instruction:\nAction_1: Close\nObject_1: Middle drawer\nParent_1: Cabinet\nTarget_State_1: Closed\n\nExpanded Instruction:\nThe middle drawer of the cabinet is the object to manipulate.\nThe desired final state is closed.\nApproach the middle drawer.\nClose the middle drawer of the cabinet.\nStop when the drawer is fully closed."
+        },
+        "instruction_3": {
+          "original_instruction": "open the top drawer of the cabinet",
+          "structured_instruction": "Action_1: Open\nObject_1: Top drawer\nParent_1: Cabinet\nTarget_State_1: Open",
+          "expanded_instruction": "The top drawer of the cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the top drawer.\nOpen the top drawer of the cabinet.\nStop when the drawer is fully open.",
+          "model_input": "Original Instruction:\nopen the top drawer of the cabinet\n\nStructured Instruction:\nAction_1: Open\nObject_1: Top drawer\nParent_1: Cabinet\nTarget_State_1: Open\n\nExpanded Instruction:\nThe top drawer of the cabinet is the object to manipulate.\nThe desired final state is open.\nApproach the top drawer.\nOpen the top drawer of the cabinet.\nStop when the drawer is fully open."
+        },
+        "instruction_4": {
+          "original_instruction": "open the middle drawer of the stove",
+          "structured_instruction": "Action_1: Open\nObject_1: Middle drawer\nParent_1: Stove\nTarget_State_1: Open",
+          "expanded_instruction": "The middle drawer of the stove is the object to manipulate.\nThe desired final state is open.\nApproach the middle drawer.\nOpen the middle drawer of the stove.\nStop when the drawer is fully open.",
+          "model_input": "Original Instruction:\nopen the middle drawer of the stove\n\nStructured Instruction:\nAction_1: Open\nObject_1: Middle drawer\nParent_1: Stove\nTarget_State_1: Open\n\nExpanded Instruction:\nThe middle drawer of the stove is the object to manipulate.\nThe desired final state is open.\nApproach the middle drawer.\nOpen the middle drawer of the stove.\nStop when the drawer is fully open."
+        },
+        "instruction_5": {
+          "original_instruction": "close the top drawer of the stove",
+          "structured_instruction": "Action_1: Close\nObject_1: Top drawer\nParent_1: Stove\nTarget_State_1: Closed",
+          "expanded_instruction": "The top drawer of the stove is the object to manipulate.\nThe desired final state is closed.\nApproach the top drawer.\nClose the top drawer of the stove.\nStop when the drawer is fully closed.",
+          "model_input": "Original Instruction:\nclose the top drawer of the stove\n\nStructured Instruction:\nAction_1: Close\nObject_1: Top drawer\nParent_1: Stove\nTarget_State_1: Closed\n\nExpanded Instruction:\nThe top drawer of the stove is the object to manipulate.\nThe desired final state is closed.\nApproach the top drawer.\nClose the top drawer of the stove.\nStop when the drawer is fully closed."
+        },
+        "instruction_6": {
+          "original_instruction": null,
+          "structured_instruction": null,
+          "expanded_instruction": null,
+          "model_input": null
+        }
+      }
+    }
+  ],
+  "version": "final_v1",
+  "generation_rules": {
+    "preserve_original_verb": true,
+    "compound_instructions_use_sequential_action_indices": true,
+    "null_instruction_remains_null": true,
+    "expanded_instructions_do_not_include_continuous_7d_actions": true
+  }
+}

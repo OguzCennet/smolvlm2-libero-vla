@@ -1,0 +1,282 @@
+{
+  "0": {
+    "label": "I1",
+    "instruction": "Put the bowl on the plate.",
+    "episode_index": 0,
+    "num_frames": 112,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I1_bowl_on_plate/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 44,
+        "timestamp": 4.400000095367432,
+        "path": "data/task_images/I1_bowl_on_plate/in_progress_1_frame_044.png"
+      },
+      "in_progress_2": {
+        "frame_index": 78,
+        "timestamp": 7.800000190734863,
+        "path": "data/task_images/I1_bowl_on_plate/in_progress_2_frame_078.png"
+      },
+      "final": {
+        "frame_index": 111,
+        "timestamp": 11.100000381469727,
+        "path": "data/task_images/I1_bowl_on_plate/final_frame_111.png"
+      }
+    }
+  },
+  "1": {
+    "label": "I2",
+    "instruction": "Put the wine bottle on the rack.",
+    "episode_index": 1,
+    "num_frames": 155,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I2_wine_bottle_on_rack/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 62,
+        "timestamp": 6.199999809265137,
+        "path": "data/task_images/I2_wine_bottle_on_rack/in_progress_1_frame_062.png"
+      },
+      "in_progress_2": {
+        "frame_index": 108,
+        "timestamp": 10.800000190734863,
+        "path": "data/task_images/I2_wine_bottle_on_rack/in_progress_2_frame_108.png"
+      },
+      "final": {
+        "frame_index": 154,
+        "timestamp": 15.399999618530273,
+        "path": "data/task_images/I2_wine_bottle_on_rack/final_frame_154.png"
+      }
+    }
+  },
+  "2": {
+    "label": "I3",
+    "instruction": "Open the top drawer and put the bowl inside.",
+    "episode_index": 3,
+    "num_frames": 177,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I3_bowl_in_top_drawer/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 70,
+        "timestamp": 7.0,
+        "path": "data/task_images/I3_bowl_in_top_drawer/in_progress_1_frame_070.png"
+      },
+      "in_progress_2": {
+        "frame_index": 123,
+        "timestamp": 12.300000190734863,
+        "path": "data/task_images/I3_bowl_in_top_drawer/in_progress_2_frame_123.png"
+      },
+      "final": {
+        "frame_index": 176,
+        "timestamp": 17.600000381469727,
+        "path": "data/task_images/I3_bowl_in_top_drawer/final_frame_176.png"
+      }
+    }
+  },
+  "3": {
+    "label": "I4",
+    "instruction": "Put the cream cheese in the bowl.",
+    "episode_index": 5,
+    "num_frames": 112,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I4_cream_cheese_in_bowl/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 44,
+        "timestamp": 4.400000095367432,
+        "path": "data/task_images/I4_cream_cheese_in_bowl/in_progress_1_frame_044.png"
+      },
+      "in_progress_2": {
+        "frame_index": 78,
+        "timestamp": 7.800000190734863,
+        "path": "data/task_images/I4_cream_cheese_in_bowl/in_progress_2_frame_078.png"
+      },
+      "final": {
+        "frame_index": 111,
+        "timestamp": 11.100000381469727,
+        "path": "data/task_images/I4_cream_cheese_in_bowl/final_frame_111.png"
+      }
+    }
+  },
+  "4": {
+    "label": "I5",
+    "instruction": "Put the wine bottle on top of the cabinet.",
+    "episode_index": 6,
+    "num_frames": 90,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I5_wine_bottle_on_cabinet/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 36,
+        "timestamp": 3.5999999046325684,
+        "path": "data/task_images/I5_wine_bottle_on_cabinet/in_progress_1_frame_036.png"
+      },
+      "in_progress_2": {
+        "frame_index": 62,
+        "timestamp": 6.199999809265137,
+        "path": "data/task_images/I5_wine_bottle_on_cabinet/in_progress_2_frame_062.png"
+      },
+      "final": {
+        "frame_index": 89,
+        "timestamp": 8.899999618530273,
+        "path": "data/task_images/I5_wine_bottle_on_cabinet/final_frame_089.png"
+      }
+    }
+  },
+  "5": {
+    "label": "I6",
+    "instruction": "Push the plate to the front of the stove.",
+    "episode_index": 7,
+    "num_frames": 123,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I6_plate_front_of_stove/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 49,
+        "timestamp": 4.900000095367432,
+        "path": "data/task_images/I6_plate_front_of_stove/in_progress_1_frame_049.png"
+      },
+      "in_progress_2": {
+        "frame_index": 85,
+        "timestamp": 8.5,
+        "path": "data/task_images/I6_plate_front_of_stove/in_progress_2_frame_085.png"
+      },
+      "final": {
+        "frame_index": 122,
+        "timestamp": 12.199999809265137,
+        "path": "data/task_images/I6_plate_front_of_stove/final_frame_122.png"
+      }
+    }
+  },
+  "6": {
+    "label": "I7",
+    "instruction": "Turn on the stove.",
+    "episode_index": 9,
+    "num_frames": 90,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I7_turn_on_stove/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 36,
+        "timestamp": 3.5999999046325684,
+        "path": "data/task_images/I7_turn_on_stove/in_progress_1_frame_036.png"
+      },
+      "in_progress_2": {
+        "frame_index": 62,
+        "timestamp": 6.199999809265137,
+        "path": "data/task_images/I7_turn_on_stove/in_progress_2_frame_062.png"
+      },
+      "final": {
+        "frame_index": 89,
+        "timestamp": 8.899999618530273,
+        "path": "data/task_images/I7_turn_on_stove/final_frame_089.png"
+      }
+    }
+  },
+  "7": {
+    "label": "I8",
+    "instruction": "Put the bowl on the stove.",
+    "episode_index": 13,
+    "num_frames": 103,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I8_bowl_on_stove/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 41,
+        "timestamp": 4.099999904632568,
+        "path": "data/task_images/I8_bowl_on_stove/in_progress_1_frame_041.png"
+      },
+      "in_progress_2": {
+        "frame_index": 71,
+        "timestamp": 7.099999904632568,
+        "path": "data/task_images/I8_bowl_on_stove/in_progress_2_frame_071.png"
+      },
+      "final": {
+        "frame_index": 102,
+        "timestamp": 10.199999809265137,
+        "path": "data/task_images/I8_bowl_on_stove/final_frame_102.png"
+      }
+    }
+  },
+  "8": {
+    "label": "I9",
+    "instruction": "Put the bowl on top of the cabinet.",
+    "episode_index": 19,
+    "num_frames": 100,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I9_bowl_on_cabinet/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 40,
+        "timestamp": 4.0,
+        "path": "data/task_images/I9_bowl_on_cabinet/in_progress_1_frame_040.png"
+      },
+      "in_progress_2": {
+        "frame_index": 69,
+        "timestamp": 6.900000095367432,
+        "path": "data/task_images/I9_bowl_on_cabinet/in_progress_2_frame_069.png"
+      },
+      "final": {
+        "frame_index": 99,
+        "timestamp": 9.899999618530273,
+        "path": "data/task_images/I9_bowl_on_cabinet/final_frame_099.png"
+      }
+    }
+  },
+  "9": {
+    "label": "I10",
+    "instruction": "Open the middle drawer.",
+    "episode_index": 20,
+    "num_frames": 136,
+    "images": {
+      "start": {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "path": "data/task_images/I10_open_middle_drawer/start_frame_000.png"
+      },
+      "in_progress_1": {
+        "frame_index": 54,
+        "timestamp": 5.400000095367432,
+        "path": "data/task_images/I10_open_middle_drawer/in_progress_1_frame_054.png"
+      },
+      "in_progress_2": {
+        "frame_index": 94,
+        "timestamp": 9.399999618530273,
+        "path": "data/task_images/I10_open_middle_drawer/in_progress_2_frame_094.png"
+      },
+      "final": {
+        "frame_index": 135,
+        "timestamp": 13.5,
+        "path": "data/task_images/I10_open_middle_drawer/final_frame_135.png"
+      }
+    }
+  }
+}

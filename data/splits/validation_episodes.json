@@ -1,0 +1,418 @@
+{
+  "dataset": "lerobot/libero_goal_image",
+  "split_unit": "complete_episode",
+  "strategy": "task_stratified_fixed_validation_count",
+  "seed": 42,
+  "validation_episodes_per_task": 3,
+  "expected_num_tasks": 10,
+  "split": "validation",
+  "num_tasks": 10,
+  "num_episodes": 30,
+  "num_frames": 3867,
+  "episode_indices": [
+    17,
+    24,
+    25,
+    36,
+    43,
+    46,
+    71,
+    72,
+    106,
+    162,
+    167,
+    185,
+    190,
+    204,
+    218,
+    237,
+    262,
+    281,
+    298,
+    317,
+    321,
+    322,
+    324,
+    331,
+    347,
+    351,
+    355,
+    373,
+    403,
+    405
+  ],
+  "per_task": {
+    "0": {
+      "task": "put the bowl on the plate",
+      "num_episodes": 3,
+      "num_frames": 266,
+      "episode_indices": [
+        43,
+        72,
+        347
+      ]
+    },
+    "1": {
+      "task": "put the wine bottle on the rack",
+      "num_episodes": 3,
+      "num_frames": 536,
+      "episode_indices": [
+        24,
+        106,
+        204
+      ]
+    },
+    "2": {
+      "task": "open the top drawer and put the bowl inside",
+      "num_episodes": 3,
+      "num_frames": 609,
+      "episode_indices": [
+        322,
+        403,
+        405
+      ]
+    },
+    "3": {
+      "task": "put the cream cheese in the bowl",
+      "num_episodes": 3,
+      "num_frames": 315,
+      "episode_indices": [
+        185,
+        298,
+        351
+      ]
+    },
+    "4": {
+      "task": "put the wine bottle on top of the cabinet",
+      "num_episodes": 3,
+      "num_frames": 329,
+      "episode_indices": [
+        17,
+        25,
+        167
+      ]
+    },
+    "5": {
+      "task": "push the plate to the front of the stove",
+      "num_episodes": 3,
+      "num_frames": 514,
+      "episode_indices": [
+        46,
+        331,
+        373
+      ]
+    },
+    "6": {
+      "task": "turn on the stove",
+      "num_episodes": 3,
+      "num_frames": 260,
+      "episode_indices": [
+        71,
+        190,
+        321
+      ]
+    },
+    "7": {
+      "task": "put the bowl on the stove",
+      "num_episodes": 3,
+      "num_frames": 309,
+      "episode_indices": [
+        36,
+        237,
+        262
+      ]
+    },
+    "8": {
+      "task": "put the bowl on top of the cabinet",
+      "num_episodes": 3,
+      "num_frames": 284,
+      "episode_indices": [
+        218,
+        281,
+        317
+      ]
+    },
+    "9": {
+      "task": "open the middle drawer of the cabinet",
+      "num_episodes": 3,
+      "num_frames": 445,
+      "episode_indices": [
+        162,
+        324,
+        355
+      ]
+    }
+  },
+  "episodes": [
+    {
+      "episode_index": 17,
+      "task_index": 4,
+      "task": "put the wine bottle on top of the cabinet",
+      "length": 113,
+      "dataset_from_index": 2237,
+      "dataset_to_index": 2350,
+      "source_file": "data/chunk-000/file-002.parquet"
+    },
+    {
+      "episode_index": 24,
+      "task_index": 1,
+      "task": "put the wine bottle on the rack",
+      "length": 177,
+      "dataset_from_index": 3039,
+      "dataset_to_index": 3216,
+      "source_file": "data/chunk-000/file-003.parquet"
+    },
+    {
+      "episode_index": 25,
+      "task_index": 4,
+      "task": "put the wine bottle on top of the cabinet",
+      "length": 116,
+      "dataset_from_index": 3216,
+      "dataset_to_index": 3332,
+      "source_file": "data/chunk-000/file-004.parquet"
+    },
+    {
+      "episode_index": 36,
+      "task_index": 7,
+      "task": "put the bowl on the stove",
+      "length": 94,
+      "dataset_from_index": 4845,
+      "dataset_to_index": 4939,
+      "source_file": "data/chunk-000/file-006.parquet"
+    },
+    {
+      "episode_index": 43,
+      "task_index": 0,
+      "task": "put the bowl on the plate",
+      "length": 87,
+      "dataset_from_index": 5705,
+      "dataset_to_index": 5792,
+      "source_file": "data/chunk-000/file-007.parquet"
+    },
+    {
+      "episode_index": 46,
+      "task_index": 5,
+      "task": "push the plate to the front of the stove",
+      "length": 154,
+      "dataset_from_index": 5983,
+      "dataset_to_index": 6137,
+      "source_file": "data/chunk-000/file-007.parquet"
+    },
+    {
+      "episode_index": 71,
+      "task_index": 6,
+      "task": "turn on the stove",
+      "length": 92,
+      "dataset_from_index": 8903,
+      "dataset_to_index": 8995,
+      "source_file": "data/chunk-000/file-011.parquet"
+    },
+    {
+      "episode_index": 72,
+      "task_index": 0,
+      "task": "put the bowl on the plate",
+      "length": 90,
+      "dataset_from_index": 8995,
+      "dataset_to_index": 9085,
+      "source_file": "data/chunk-000/file-011.parquet"
+    },
+    {
+      "episode_index": 106,
+      "task_index": 1,
+      "task": "put the wine bottle on the rack",
+      "length": 199,
+      "dataset_from_index": 12910,
+      "dataset_to_index": 13109,
+      "source_file": "data/chunk-000/file-016.parquet"
+    },
+    {
+      "episode_index": 162,
+      "task_index": 9,
+      "task": "open the middle drawer of the cabinet",
+      "length": 150,
+      "dataset_from_index": 19985,
+      "dataset_to_index": 20135,
+      "source_file": "data/chunk-000/file-025.parquet"
+    },
+    {
+      "episode_index": 167,
+      "task_index": 4,
+      "task": "put the wine bottle on top of the cabinet",
+      "length": 100,
+      "dataset_from_index": 20654,
+      "dataset_to_index": 20754,
+      "source_file": "data/chunk-000/file-026.parquet"
+    },
+    {
+      "episode_index": 185,
+      "task_index": 3,
+      "task": "put the cream cheese in the bowl",
+      "length": 99,
+      "dataset_from_index": 22946,
+      "dataset_to_index": 23045,
+      "source_file": "data/chunk-000/file-028.parquet"
+    },
+    {
+      "episode_index": 190,
+      "task_index": 6,
+      "task": "turn on the stove",
+      "length": 77,
+      "dataset_from_index": 23454,
+      "dataset_to_index": 23531,
+      "source_file": "data/chunk-000/file-029.parquet"
+    },
+    {
+      "episode_index": 204,
+      "task_index": 1,
+      "task": "put the wine bottle on the rack",
+      "length": 160,
+      "dataset_from_index": 24979,
+      "dataset_to_index": 25139,
+      "source_file": "data/chunk-000/file-031.parquet"
+    },
+    {
+      "episode_index": 218,
+      "task_index": 8,
+      "task": "put the bowl on top of the cabinet",
+      "length": 90,
+      "dataset_from_index": 26844,
+      "dataset_to_index": 26934,
+      "source_file": "data/chunk-000/file-033.parquet"
+    },
+    {
+      "episode_index": 237,
+      "task_index": 7,
+      "task": "put the bowl on the stove",
+      "length": 96,
+      "dataset_from_index": 28961,
+      "dataset_to_index": 29057,
+      "source_file": "data/chunk-000/file-036.parquet"
+    },
+    {
+      "episode_index": 262,
+      "task_index": 7,
+      "task": "put the bowl on the stove",
+      "length": 119,
+      "dataset_from_index": 31811,
+      "dataset_to_index": 31930,
+      "source_file": "data/chunk-000/file-040.parquet"
+    },
+    {
+      "episode_index": 281,
+      "task_index": 8,
+      "task": "put the bowl on top of the cabinet",
+      "length": 90,
+      "dataset_from_index": 33971,
+      "dataset_to_index": 34061,
+      "source_file": "data/chunk-000/file-042.parquet"
+    },
+    {
+      "episode_index": 298,
+      "task_index": 3,
+      "task": "put the cream cheese in the bowl",
+      "length": 112,
+      "dataset_from_index": 36232,
+      "dataset_to_index": 36344,
+      "source_file": "data/chunk-000/file-045.parquet"
+    },
+    {
+      "episode_index": 317,
+      "task_index": 8,
+      "task": "put the bowl on top of the cabinet",
+      "length": 104,
+      "dataset_from_index": 38668,
+      "dataset_to_index": 38772,
+      "source_file": "data/chunk-000/file-049.parquet"
+    },
+    {
+      "episode_index": 321,
+      "task_index": 6,
+      "task": "turn on the stove",
+      "length": 91,
+      "dataset_from_index": 39089,
+      "dataset_to_index": 39180,
+      "source_file": "data/chunk-000/file-049.parquet"
+    },
+    {
+      "episode_index": 322,
+      "task_index": 2,
+      "task": "open the top drawer and put the bowl inside",
+      "length": 198,
+      "dataset_from_index": 39180,
+      "dataset_to_index": 39378,
+      "source_file": "data/chunk-000/file-049.parquet"
+    },
+    {
+      "episode_index": 324,
+      "task_index": 9,
+      "task": "open the middle drawer of the cabinet",
+      "length": 139,
+      "dataset_from_index": 39484,
+      "dataset_to_index": 39623,
+      "source_file": "data/chunk-000/file-050.parquet"
+    },
+    {
+      "episode_index": 331,
+      "task_index": 5,
+      "task": "push the plate to the front of the stove",
+      "length": 145,
+      "dataset_from_index": 40238,
+      "dataset_to_index": 40383,
+      "source_file": "data/chunk-000/file-051.parquet"
+    },
+    {
+      "episode_index": 347,
+      "task_index": 0,
+      "task": "put the bowl on the plate",
+      "length": 89,
+      "dataset_from_index": 42214,
+      "dataset_to_index": 42303,
+      "source_file": "data/chunk-000/file-053.parquet"
+    },
+    {
+      "episode_index": 351,
+      "task_index": 3,
+      "task": "put the cream cheese in the bowl",
+      "length": 104,
+      "dataset_from_index": 42574,
+      "dataset_to_index": 42678,
+      "source_file": "data/chunk-000/file-053.parquet"
+    },
+    {
+      "episode_index": 355,
+      "task_index": 9,
+      "task": "open the middle drawer of the cabinet",
+      "length": 156,
+      "dataset_from_index": 43051,
+      "dataset_to_index": 43207,
+      "source_file": "data/chunk-000/file-054.parquet"
+    },
+    {
+      "episode_index": 373,
+      "task_index": 5,
+      "task": "push the plate to the front of the stove",
+      "length": 215,
+      "dataset_from_index": 45297,
+      "dataset_to_index": 45512,
+      "source_file": "data/chunk-000/file-057.parquet"
+    },
+    {
+      "episode_index": 403,
+      "task_index": 2,
+      "task": "open the top drawer and put the bowl inside",
+      "length": 215,
+      "dataset_from_index": 49079,
+      "dataset_to_index": 49294,
+      "source_file": "data/chunk-000/file-062.parquet"
+    },
+    {
+      "episode_index": 405,
+      "task_index": 2,
+      "task": "open the top drawer and put the bowl inside",
+      "length": 196,
+      "dataset_from_index": 49380,
+      "dataset_to_index": 49576,
+      "source_file": "data/chunk-000/file-062.parquet"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Generated experiment outputs
+outputs/
+artifacts/
+logs/
+*.log
+
+# Local LIBERO dataset
+data/libero_goal_image/
+
+# Hugging Face / experiment caches
+.cache/
+huggingface/
+wandb/
+
+# Simulator artifacts
+*.mp4
+*.avi
+*.mujoco
+core
+core.*
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc

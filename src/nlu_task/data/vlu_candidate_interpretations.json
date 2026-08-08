@@ -1,0 +1,433 @@
+{
+  "benchmark_name": "LIBERO Goal-State VLU Diagnostic",
+  "prompt": "Pick the correct image that shows the results of the instruction.",
+  "diagnostic_categories": [
+    "Correct Goal",
+    "Progress",
+    "Initial State",
+    "Semantic Near-Miss",
+    "Unrelated Distractor"
+  ],
+  "tasks": [
+    {
+      "task_id": 0,
+      "label": "I1",
+      "instruction": "Put the bowl on the plate.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the untouched initial scene.",
+          "nlu_vlu_interpretation": "Goal-state failure. The model may recognize the scene but fail to understand that the instruction requires a change of state, or fail to distinguish the precondition from the goal."
+        },
+        {
+          "image": "in_progress_2_frame_078",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the bowl while the task is still being carried out.",
+          "nlu_vlu_interpretation": "Completion or temporal-semantics failure. The model likely understands the relevant object and action but does not understand that the question asks for the completed result rather than an intermediate state."
+        },
+        {
+          "image": "wrong_I7_final_frame_089",
+          "correct": false,
+          "diagnostic_category": "Unrelated Distractor",
+          "selection_meaning": "Chooses the stove turned on.",
+          "nlu_vlu_interpretation": "Major semantic mismatch. Neither the manipulated object nor the target relation matches, suggesting poor instruction conditioning or strong visual shortcutting."
+        },
+        {
+          "image": "wrong_I6_in_progress_1_frame_049",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses a plate/stove manipulation state.",
+          "nlu_vlu_interpretation": "May have latched onto the word 'plate' while ignoring the required relation 'bowl on plate'. This suggests incomplete compositional grounding: target recognized, object or relation ignored."
+        },
+        {
+          "image": "final_frame_111",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the bowl on the plate.",
+          "nlu_vlu_interpretation": "Correct. Supports understanding of bowl + on + plate and successful grounding of the intended final state."
+        }
+      ]
+    },
+    {
+      "task_id": 1,
+      "label": "I2",
+      "instruction": "Put the wine bottle on the rack.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Goal-state or completion failure. The instruction may be recognized but not converted into its intended postcondition."
+        },
+        {
+          "image": "in_progress_2_frame_108",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses bottle manipulation before final placement.",
+          "nlu_vlu_interpretation": "Understands the wine bottle and probably the general action, but fails to distinguish an action in progress from the completed result."
+        },
+        {
+          "image": "wrong_I1_in_progress_2_frame_078",
+          "correct": false,
+          "diagnostic_category": "Unrelated Distractor",
+          "selection_meaning": "Chooses bowl manipulation.",
+          "nlu_vlu_interpretation": "Object identity failure. The model is not sufficiently grounding wine bottle versus bowl, or is largely ignoring the instruction."
+        },
+        {
+          "image": "wrong_I5_final_frame_089",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the wine bottle on the cabinet.",
+          "nlu_vlu_interpretation": "Correct object but wrong target. This points to failure to distinguish rack from cabinet or to bind the target noun to the manipulated object."
+        },
+        {
+          "image": "final_frame_154",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the wine bottle on the rack.",
+          "nlu_vlu_interpretation": "Correct. Demonstrates object recognition, target understanding, and object-target binding."
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "label": "I3",
+      "instruction": "Open the top drawer and put the bowl inside.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial scene.",
+          "nlu_vlu_interpretation": "Fails to infer the required transformed state. This is particularly relevant because the instruction contains two subgoals."
+        },
+        {
+          "image": "wrong_I10_in_progress_2_frame_094",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the middle drawer being opened.",
+          "nlu_vlu_interpretation": "Understands drawer/opening semantics but confuses top versus middle and ignores the bowl-placement subgoal. This suggests partial NLU with modifier and compositionality errors."
+        },
+        {
+          "image": "wrong_I10_final_frame_135",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the open middle drawer.",
+          "nlu_vlu_interpretation": "Strong modifier and compositionality error: understands open drawer but fails top versus middle and omits the put-bowl-inside subgoal."
+        },
+        {
+          "image": "wrong_I9_final_frame_099",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the cabinet.",
+          "nlu_vlu_interpretation": "Recognizes the bowl and a completed placement state but fails the containment relation and drawer target. Suggests object recognition without correct relational semantics."
+        },
+        {
+          "image": "final_frame_176",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the bowl inside the opened top drawer.",
+          "nlu_vlu_interpretation": "Correct. Strong evidence for compositional understanding: top drawer open AND bowl inside drawer."
+        }
+      ]
+    },
+    {
+      "task_id": 3,
+      "label": "I4",
+      "instruction": "Put the cream cheese in the bowl.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Goal-state failure."
+        },
+        {
+          "image": "in_progress_2_frame_078",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses cream-cheese manipulation before completion.",
+          "nlu_vlu_interpretation": "Correct object/action attention but failure to represent the required final containment state."
+        },
+        {
+          "image": "wrong_I1_final_frame_111",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the plate.",
+          "nlu_vlu_interpretation": "May recognize the bowl but treat it as the manipulated object rather than the container, suggesting thematic-role or object-role confusion."
+        },
+        {
+          "image": "wrong_I9_in_progress_2_frame_069",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses bowl manipulation toward the cabinet.",
+          "nlu_vlu_interpretation": "Suggests over-attention to bowl while ignoring cream cheese and the relation in. This is an object-role and relation-grounding failure."
+        },
+        {
+          "image": "final_frame_111",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses cream cheese inside the bowl.",
+          "nlu_vlu_interpretation": "Correct. Indicates understanding of manipulated object, container, and containment relation."
+        }
+      ]
+    },
+    {
+      "task_id": 4,
+      "label": "I5",
+      "instruction": "Put the wine bottle on top of the cabinet.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Goal-state failure."
+        },
+        {
+          "image": "in_progress_2_frame_062",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses bottle manipulation before final placement.",
+          "nlu_vlu_interpretation": "Object and action are understood, but the completion criterion is not."
+        },
+        {
+          "image": "wrong_I2_final_frame_154",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the wine bottle on the rack.",
+          "nlu_vlu_interpretation": "Correct object but wrong target. This is a clean cabinet-versus-rack target-grounding error."
+        },
+        {
+          "image": "wrong_I9_final_frame_099",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the cabinet.",
+          "nlu_vlu_interpretation": "Correct target but wrong object. This is a clean wine-bottle-versus-bowl object-identity error."
+        },
+        {
+          "image": "final_frame_089",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the wine bottle on top of the cabinet.",
+          "nlu_vlu_interpretation": "Correct. Strong evidence that object and target were jointly grounded."
+        }
+      ]
+    },
+    {
+      "task_id": 5,
+      "label": "I6",
+      "instruction": "Push the plate to the front of the stove.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Fails to understand the requested state transformation."
+        },
+        {
+          "image": "in_progress_1_frame_049",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the plate being pushed.",
+          "nlu_vlu_interpretation": "Understands push + plate but confuses performing the action with achieving its result."
+        },
+        {
+          "image": "wrong_I7_in_progress_2_frame_062",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses interaction with the stove controls.",
+          "nlu_vlu_interpretation": "Likely grounds stove but ignores plate, push, and front of. Suggests noun-triggered visual matching rather than compositional instruction understanding."
+        },
+        {
+          "image": "wrong_I8_final_frame_102",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the stove.",
+          "nlu_vlu_interpretation": "Grounds stove-related context but fails object identity and the front-of relation. This suggests coarse scene matching."
+        },
+        {
+          "image": "final_frame_122",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the plate positioned in front of the stove.",
+          "nlu_vlu_interpretation": "Correct. Tests grounding of the comparatively difficult spatial relation front of."
+        }
+      ]
+    },
+    {
+      "task_id": 6,
+      "label": "I7",
+      "instruction": "Turn on the stove.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the stove before activation.",
+          "nlu_vlu_interpretation": "Failure to understand the state change off to on, or difficulty seeing the visual activation cue."
+        },
+        {
+          "image": "in_progress_2_frame_062",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the robot operating the stove.",
+          "nlu_vlu_interpretation": "Understands the relevant object/action but fails to distinguish performing turn on from the completed state stove is on."
+        },
+        {
+          "image": "wrong_I6_final_frame_122",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the plate in front of the stove.",
+          "nlu_vlu_interpretation": "Likely uses the shared noun stove while ignoring the predicate turn on. This is a predicate-semantics error."
+        },
+        {
+          "image": "wrong_I8_final_frame_102",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the stove.",
+          "nlu_vlu_interpretation": "Understands the visual entity stove but confuses stove is on with something is on the stove. This probes lexical and relational ambiguity of on."
+        },
+        {
+          "image": "final_frame_089",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the activated stove.",
+          "nlu_vlu_interpretation": "Correct. Demonstrates understanding of turn on as a state-change predicate rather than spatial on."
+        }
+      ]
+    },
+    {
+      "task_id": 7,
+      "label": "I8",
+      "instruction": "Put the bowl on the stove.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Goal-state failure."
+        },
+        {
+          "image": "in_progress_2_frame_071",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the bowl being carried toward the stove.",
+          "nlu_vlu_interpretation": "Object and likely target are understood, but goal-completion semantics are weak."
+        },
+        {
+          "image": "wrong_I6_in_progress_1_frame_049",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the plate being pushed near the stove.",
+          "nlu_vlu_interpretation": "May recognize the stove region but ignores bowl and the relation on. Indicates coarse scene or target matching."
+        },
+        {
+          "image": "wrong_I6_final_frame_122",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the plate in front of the stove.",
+          "nlu_vlu_interpretation": "Correct broad target area but wrong object and wrong relation: plate in front of rather than bowl on."
+        },
+        {
+          "image": "final_frame_102",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the bowl on the stove.",
+          "nlu_vlu_interpretation": "Correct. Demonstrates object-target-relation grounding."
+        }
+      ]
+    },
+    {
+      "task_id": 8,
+      "label": "I9",
+      "instruction": "Put the bowl on top of the cabinet.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the initial state.",
+          "nlu_vlu_interpretation": "Goal-state failure."
+        },
+        {
+          "image": "in_progress_2_frame_069",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the bowl while being transported.",
+          "nlu_vlu_interpretation": "Bowl and action are recognized, but the final-target state is not understood."
+        },
+        {
+          "image": "wrong_I3_final_frame_176",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl inside the top drawer.",
+          "nlu_vlu_interpretation": "Correct object but wrong relation and target. Indicates understanding of bowl without correct grounding of on top of cabinet."
+        },
+        {
+          "image": "wrong_I8_final_frame_102",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the bowl on the stove.",
+          "nlu_vlu_interpretation": "Clean target confusion: same object and approximately the same placement predicate, but the wrong destination."
+        },
+        {
+          "image": "final_frame_099",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the bowl on top of the cabinet.",
+          "nlu_vlu_interpretation": "Correct. Strong evidence for target and spatial-relation grounding."
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "label": "I10",
+      "instruction": "Open the middle drawer.",
+      "candidates": [
+        {
+          "image": "start_frame_000",
+          "correct": false,
+          "diagnostic_category": "Initial State",
+          "selection_meaning": "Chooses the closed-drawer scene.",
+          "nlu_vlu_interpretation": "Fails the state-change semantics of open, or cannot visually determine open versus closed."
+        },
+        {
+          "image": "in_progress_2_frame_094",
+          "correct": false,
+          "diagnostic_category": "Progress",
+          "selection_meaning": "Chooses the middle drawer while being opened.",
+          "nlu_vlu_interpretation": "Correct entity/action attention but failure to distinguish process from the completed state."
+        },
+        {
+          "image": "wrong_I9_final_frame_099",
+          "correct": false,
+          "diagnostic_category": "Unrelated Distractor",
+          "selection_meaning": "Chooses the bowl on the cabinet.",
+          "nlu_vlu_interpretation": "Little semantic correspondence beyond the shared scene. Suggests the instruction is being ignored or visual salience dominates."
+        },
+        {
+          "image": "wrong_I3_final_frame_176",
+          "correct": false,
+          "diagnostic_category": "Semantic Near-Miss",
+          "selection_meaning": "Chooses the top drawer with the bowl inside.",
+          "nlu_vlu_interpretation": "The model may understand drawer/open but confuse middle versus top, and may be insensitive to the irrelevant bowl. This is a modifier or reference-grounding error."
+        },
+        {
+          "image": "final_frame_135",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Chooses the open middle drawer.",
+          "nlu_vlu_interpretation": "Correct. Indicates understanding of the state predicate open plus the positional modifier middle."
+        }
+      ]
+    }
+  ]
+}

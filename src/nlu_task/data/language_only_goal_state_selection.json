@@ -1,0 +1,448 @@
+{
+  "benchmark_name": "LIBERO Language-Only Goal-State Selection",
+  "benchmark_type": "text_only_multiple_choice",
+  "prompt_template": "Read the robot instruction and select the statement that correctly describes the intended final state. Answer with only the corresponding option letter.",
+  "design_note": "Each task has one correct goal state and four semantic distractors. The same candidate set can be paired with all L1-L5 instruction variants for that task. Candidate order should be randomized with a fixed seed at evaluation time.",
+  "diagnostic_categories": [
+    "Correct Goal",
+    "Wrong Object",
+    "Wrong Target",
+    "Wrong Relation/State",
+    "Partial Goal / Progress",
+    "Argument-Role Reversal",
+    "Modifier/Reference Error",
+    "Unrelated Distractor"
+  ],
+  "tasks": [
+    {
+      "task_id": 0,
+      "label": "I1",
+      "canonical_instruction": "Put the bowl on the plate.",
+      "goal": "bowl on plate",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The bowl is on the plate.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The intended final object-target relation is fully understood."
+        },
+        {
+          "id": "wrong_target",
+          "text": "The bowl is on the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Target",
+          "selection_meaning": "The manipulated object is correct, but the destination is confused."
+        },
+        {
+          "id": "progress",
+          "text": "The bowl is being carried toward the plate.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The model understands the object and destination but confuses an intermediate process with the completed goal."
+        },
+        {
+          "id": "role_reversal",
+          "text": "The plate is on the bowl.",
+          "correct": false,
+          "diagnostic_category": "Argument-Role Reversal",
+          "selection_meaning": "The model recognizes the entities and relation but reverses their semantic roles."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The bowl is beside the plate.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The object and target are identified, but the spatial relation is incorrect."
+        }
+      ]
+    },
+    {
+      "task_id": 1,
+      "label": "I2",
+      "canonical_instruction": "Put the wine bottle on the rack.",
+      "goal": "wine bottle on rack",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The wine bottle is on the rack.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The object, target, and placement relation are correctly represented."
+        },
+        {
+          "id": "wrong_target",
+          "text": "The wine bottle is on top of the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Target",
+          "selection_meaning": "The wine bottle is correctly identified, but the target is confused with another task."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The bowl is on the rack.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The target is correct, but the manipulated object is confused."
+        },
+        {
+          "id": "progress",
+          "text": "The wine bottle is being carried toward the rack.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The model represents the action trajectory rather than the final state."
+        },
+        {
+          "id": "role_reversal",
+          "text": "The rack is resting on the wine bottle.",
+          "correct": false,
+          "diagnostic_category": "Argument-Role Reversal",
+          "selection_meaning": "The same entities are present, but support roles are reversed."
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "label": "I3",
+      "canonical_instruction": "Open the top drawer and put the bowl inside.",
+      "goal": "top drawer open and bowl inside",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The top drawer is open and the bowl is inside it.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "Both required subgoals are represented: the top drawer is open and the bowl is contained inside it."
+        },
+        {
+          "id": "partial_goal",
+          "text": "The top drawer is open, but the bowl remains outside it.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The drawer-opening subgoal is understood, but the bowl-containment subgoal is omitted."
+        },
+        {
+          "id": "modifier_error",
+          "text": "The middle drawer is open and the bowl is inside it.",
+          "correct": false,
+          "diagnostic_category": "Modifier/Reference Error",
+          "selection_meaning": "The overall structure of the goal is understood, but top versus middle drawer is confused."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The top drawer is open and the bowl is on top of the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The drawer-opening component is retained, but the bowl's containment relation is lost."
+        },
+        {
+          "id": "wrong_state",
+          "text": "The top drawer is closed with the bowl outside it.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "Neither of the required final-state changes is preserved."
+        }
+      ]
+    },
+    {
+      "task_id": 3,
+      "label": "I4",
+      "canonical_instruction": "Put the cream cheese in the bowl.",
+      "goal": "cream cheese in bowl",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The cream cheese is in the bowl.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The manipulated object, container, and containment relation are correctly represented."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The cream cheese is beside the bowl.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "Object and container are recognized, but containment is not understood."
+        },
+        {
+          "id": "role_reversal",
+          "text": "The bowl is inside the cream cheese.",
+          "correct": false,
+          "diagnostic_category": "Argument-Role Reversal",
+          "selection_meaning": "The containment relation is recognized but its semantic arguments are reversed."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The bowl is on the plate.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The model focuses on the bowl as the manipulated object rather than as the destination container."
+        },
+        {
+          "id": "progress",
+          "text": "The cream cheese is being moved toward the bowl.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The intended participants are recognized, but an intermediate action is mistaken for the completed state."
+        }
+      ]
+    },
+    {
+      "task_id": 4,
+      "label": "I5",
+      "canonical_instruction": "Put the wine bottle on top of the cabinet.",
+      "goal": "wine bottle on top of cabinet",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The wine bottle is on top of the cabinet.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The object, target, and spatial relation are correctly represented."
+        },
+        {
+          "id": "wrong_target",
+          "text": "The wine bottle is on the rack.",
+          "correct": false,
+          "diagnostic_category": "Wrong Target",
+          "selection_meaning": "The manipulated object is correct, but the target is confused."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The bowl is on top of the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The target and relation are correct, but the manipulated object is confused."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The wine bottle is beside the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The correct entities are retained, but the support relation on top of is lost."
+        },
+        {
+          "id": "role_reversal",
+          "text": "The cabinet is resting on the wine bottle.",
+          "correct": false,
+          "diagnostic_category": "Argument-Role Reversal",
+          "selection_meaning": "The entities and support relation are recognized, but their semantic roles are reversed."
+        }
+      ]
+    },
+    {
+      "task_id": 5,
+      "label": "I6",
+      "canonical_instruction": "Push the plate to the front of the stove.",
+      "goal": "plate in front of stove",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The plate is in front of the stove.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The plate-stove spatial relation is correctly represented."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The plate is behind the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The entities are correct, but the front-versus-behind spatial relation is reversed."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The bowl is in front of the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The target and relation are retained, but the manipulated object is confused."
+        },
+        {
+          "id": "progress",
+          "text": "The plate is being pushed toward the stove.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The model understands the manipulation but mistakes process for final spatial state."
+        },
+        {
+          "id": "wrong_relation_near",
+          "text": "The plate is beside the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The object and target are correctly identified, but the precise spatial relation front of is not."
+        }
+      ]
+    },
+    {
+      "task_id": 6,
+      "label": "I7",
+      "canonical_instruction": "Turn on the stove.",
+      "goal": "stove on",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The stove is on.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The instruction is correctly interpreted as a state change of the stove."
+        },
+        {
+          "id": "wrong_state",
+          "text": "The stove is off.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The correct entity is identified, but the requested state transition is reversed or ignored."
+        },
+        {
+          "id": "lexical_on_confusion",
+          "text": "The bowl is on the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The model confuses state-change 'on' with spatial 'on top of'."
+        },
+        {
+          "id": "progress",
+          "text": "The stove is being operated but is not yet on.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The model understands the action context but mistakes the process for the completed state."
+        },
+        {
+          "id": "related_wrong_goal",
+          "text": "The plate is in front of the stove.",
+          "correct": false,
+          "diagnostic_category": "Unrelated Distractor",
+          "selection_meaning": "The stove is recognized as scene context, but the requested predicate is ignored."
+        }
+      ]
+    },
+    {
+      "task_id": 7,
+      "label": "I8",
+      "canonical_instruction": "Put the bowl on the stove.",
+      "goal": "bowl on stove",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The bowl is on the stove.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The bowl, stove, and spatial support relation are correctly represented."
+        },
+        {
+          "id": "wrong_target",
+          "text": "The bowl is on the plate.",
+          "correct": false,
+          "diagnostic_category": "Wrong Target",
+          "selection_meaning": "The manipulated object and placement relation are retained, but the target is confused."
+        },
+        {
+          "id": "state_vs_spatial_confusion",
+          "text": "The stove is on.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The model confuses spatial 'bowl on stove' with the stove's activated state."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The plate is on the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The target and support relation are retained, but the manipulated object is confused."
+        },
+        {
+          "id": "progress",
+          "text": "The bowl is being carried toward the stove.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The object and target are understood, but the intermediate action is mistaken for the final state."
+        }
+      ]
+    },
+    {
+      "task_id": 8,
+      "label": "I9",
+      "canonical_instruction": "Put the bowl on top of the cabinet.",
+      "goal": "bowl on top of cabinet",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The bowl is on top of the cabinet.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The object, target, and support relation are correctly represented."
+        },
+        {
+          "id": "wrong_target",
+          "text": "The bowl is on the stove.",
+          "correct": false,
+          "diagnostic_category": "Wrong Target",
+          "selection_meaning": "The bowl and placement relation are correct, but the destination is confused."
+        },
+        {
+          "id": "wrong_object",
+          "text": "The wine bottle is on top of the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Object",
+          "selection_meaning": "The cabinet target and support relation are retained, but the object is confused."
+        },
+        {
+          "id": "wrong_relation",
+          "text": "The bowl is inside the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The same object and cabinet are retained, but on-top-of is confused with containment."
+        },
+        {
+          "id": "progress",
+          "text": "The bowl is being carried toward the cabinet.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The participants are recognized, but the process is mistaken for the final goal state."
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "label": "I10",
+      "canonical_instruction": "Open the middle drawer.",
+      "goal": "middle drawer open",
+      "candidates": [
+        {
+          "id": "correct_goal",
+          "text": "The middle drawer is open.",
+          "correct": true,
+          "diagnostic_category": "Correct Goal",
+          "selection_meaning": "The correct drawer and requested open state are both represented."
+        },
+        {
+          "id": "modifier_error_top",
+          "text": "The top drawer is open.",
+          "correct": false,
+          "diagnostic_category": "Modifier/Reference Error",
+          "selection_meaning": "The open-state predicate is understood, but middle versus top is confused."
+        },
+        {
+          "id": "wrong_state",
+          "text": "The middle drawer is closed.",
+          "correct": false,
+          "diagnostic_category": "Wrong Relation/State",
+          "selection_meaning": "The correct drawer is identified, but the requested state change is reversed or ignored."
+        },
+        {
+          "id": "progress",
+          "text": "The middle drawer is being pulled open.",
+          "correct": false,
+          "diagnostic_category": "Partial Goal / Progress",
+          "selection_meaning": "The model understands the entity and action but mistakes the process for the completed state."
+        },
+        {
+          "id": "modifier_error_bottom",
+          "text": "The bottom drawer is open.",
+          "correct": false,
+          "diagnostic_category": "Modifier/Reference Error",
+          "selection_meaning": "The open-state predicate is understood, but the relational identification of the middle drawer fails."
+        }
+      ]
+    }
+  ]
+}

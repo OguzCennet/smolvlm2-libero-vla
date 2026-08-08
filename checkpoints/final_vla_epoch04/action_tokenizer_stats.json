@@ -1,0 +1,33 @@
+{
+  "format": "openvla_style_shared_action_bins",
+  "num_bins": 256,
+  "lower_percentile": 1.0,
+  "upper_percentile": 99.0,
+  "action_names": [
+    "delta_x",
+    "delta_y",
+    "delta_z",
+    "axis_angle_delta_x",
+    "axis_angle_delta_y",
+    "axis_angle_delta_z",
+    "gripper"
+  ],
+  "lower_bounds": [
+    -0.8758928775787354,
+    -0.7553571462631226,
+    -0.9375,
+    -0.15000000596046448,
+    -0.16206428080797194,
+    -0.13928571343421936,
+    -1.0
+  ],
+  "upper_bounds": [
+    0.9375,
+    0.9107142686843872,
+    0.9375,
+    0.20678570866584778,
+    0.26571428775787354,
+    0.375,
+    1.0
+  ]
+}

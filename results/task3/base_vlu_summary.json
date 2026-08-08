@@ -1,0 +1,116 @@
+{
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "track": "vlu_goal_state_selection_semantic_yes_no",
+  "num_examples": 50,
+  "chance_accuracy": 0.2,
+  "overall_accuracy": 0.22,
+  "mean_prediction_margin": 0.089375,
+  "per_level": {
+    "L1": {
+      "num_examples": 10,
+      "num_correct": 4,
+      "accuracy": 0.4,
+      "mean_margin": 0.0625
+    },
+    "L2": {
+      "num_examples": 10,
+      "num_correct": 2,
+      "accuracy": 0.2,
+      "mean_margin": 0.08125
+    },
+    "L3": {
+      "num_examples": 10,
+      "num_correct": 3,
+      "accuracy": 0.3,
+      "mean_margin": 0.1125
+    },
+    "L4": {
+      "num_examples": 10,
+      "num_correct": 1,
+      "accuracy": 0.1,
+      "mean_margin": 0.053125
+    },
+    "L5": {
+      "num_examples": 10,
+      "num_correct": 1,
+      "accuracy": 0.1,
+      "mean_margin": 0.1375
+    }
+  },
+  "per_task": {
+    "I1": {
+      "num_examples": 5,
+      "num_correct": 1,
+      "accuracy": 0.2,
+      "mean_margin": 0.0875
+    },
+    "I2": {
+      "num_examples": 5,
+      "num_correct": 1,
+      "accuracy": 0.2,
+      "mean_margin": 0.10625
+    },
+    "I3": {
+      "num_examples": 5,
+      "num_correct": 2,
+      "accuracy": 0.4,
+      "mean_margin": 0.09375
+    },
+    "I4": {
+      "num_examples": 5,
+      "num_correct": 0,
+      "accuracy": 0.0,
+      "mean_margin": 0.05625
+    },
+    "I5": {
+      "num_examples": 5,
+      "num_correct": 0,
+      "accuracy": 0.0,
+      "mean_margin": 0.05625
+    },
+    "I6": {
+      "num_examples": 5,
+      "num_correct": 0,
+      "accuracy": 0.0,
+      "mean_margin": 0.14375
+    },
+    "I7": {
+      "num_examples": 5,
+      "num_correct": 2,
+      "accuracy": 0.4,
+      "mean_margin": 0.08125
+    },
+    "I8": {
+      "num_examples": 5,
+      "num_correct": 0,
+      "accuracy": 0.0,
+      "mean_margin": 0.08125
+    },
+    "I9": {
+      "num_examples": 5,
+      "num_correct": 2,
+      "accuracy": 0.4,
+      "mean_margin": 0.075
+    },
+    "I10": {
+      "num_examples": 5,
+      "num_correct": 3,
+      "accuracy": 0.6,
+      "mean_margin": 0.1125
+    }
+  },
+  "predicted_option_distribution": {
+    "D": 9,
+    "E": 7,
+    "A": 9,
+    "B": 13,
+    "C": 12
+  },
+  "num_errors": 39,
+  "error_diagnostic_distribution": {
+    "Initial State": 7,
+    "Semantic Near-Miss": 22,
+    "Unrelated Distractor": 4,
+    "Progress": 6
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "benchmark_name": "LIBERO Challenging Instruction Variants",
+  "purpose": "Stress-test instruction understanding while keeping the intended physical goal constant across L1-L5 for each task.",
+  "level_definitions": {
+    "L1": "canonical instruction comprehension",
+    "L2": "paraphrase robustness",
+    "L3": "anaphoric/reference resolution",
+    "L4": "compositional semantics + long-distance dependencies",
+    "L5": "indirect goal inference + relational reasoning + reference tracking"
+  },
+  "tasks": [
+    {
+      "task_id": 0,
+      "label": "I1",
+      "goal": "bowl on plate",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the bowl on the plate.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the bowl so that it rests on top of the plate.",
+          "main_nlu_demand": "paraphrase + spatial relation"
+        },
+        {
+          "level": "L3",
+          "instruction": "Take the bowl, move it over to the plate, and leave it on that surface.",
+          "main_nlu_demand": "anaphora + referring expression"
+        },
+        {
+          "level": "L4",
+          "instruction": "After picking up the bowl, carry it toward the plate and set the object you are holding down on it before releasing your grip.",
+          "main_nlu_demand": "long-distance object + target reference"
+        },
+        {
+          "level": "L5",
+          "instruction": "Reposition the bowl so that, once you are no longer holding it, the plate rather than the table is the surface supporting it.",
+          "main_nlu_demand": "indirect goal inference + contrastive spatial reasoning"
+        }
+      ]
+    },
+    {
+      "task_id": 1,
+      "label": "I2",
+      "goal": "wine bottle on rack",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the wine bottle on the rack.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the wine bottle onto the rack and leave it there.",
+          "main_nlu_demand": "paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Pick up the wine bottle, bring it over to the rack, and set it down on that structure.",
+          "main_nlu_demand": "pronoun + indirect target reference"
+        },
+        {
+          "level": "L4",
+          "instruction": "Take hold of the wine bottle and move it until the place supporting it after release is the rack.",
+          "main_nlu_demand": "long-distance goal-state inference"
+        },
+        {
+          "level": "L5",
+          "instruction": "Change the scene so that the bottle used for wine is no longer where it started but is instead resting on the structure intended to hold it.",
+          "main_nlu_demand": "indirect object + indirect target description"
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "label": "I3",
+      "goal": "top drawer open and bowl inside",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Open the top drawer and put the bowl inside.",
+          "main_nlu_demand": "direct compositional semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Pull open the upper drawer and place the bowl within it.",
+          "main_nlu_demand": "paraphrase + anaphora"
+        },
+        {
+          "level": "L3",
+          "instruction": "Open the top drawer, pick up the bowl, and leave it inside that drawer.",
+          "main_nlu_demand": "pronoun + target reference"
+        },
+        {
+          "level": "L4",
+          "instruction": "Once the upper drawer has been opened, take the bowl and move it into the space revealed by opening it.",
+          "main_nlu_demand": "temporal dependency + repeated anaphora"
+        },
+        {
+          "level": "L5",
+          "instruction": "Arrange things so that the uppermost drawer remains open and the bowl, rather than remaining outside the cabinet, ends up contained within that opened compartment.",
+          "main_nlu_demand": "conjunction of two goal conditions + indirect containment reasoning"
+        }
+      ]
+    },
+    {
+      "task_id": 3,
+      "label": "I4",
+      "goal": "cream cheese in bowl",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the cream cheese in the bowl.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the cream cheese inside the bowl.",
+          "main_nlu_demand": "lexical paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Take the cream cheese and leave it inside that container.",
+          "main_nlu_demand": "indirect target reference"
+        },
+        {
+          "level": "L4",
+          "instruction": "Pick up the cream cheese and transfer it to the bowl, releasing what you are holding only after it is within the bowl.",
+          "main_nlu_demand": "long-distance object reference + containment"
+        },
+        {
+          "level": "L5",
+          "instruction": "Change the arrangement so that the bowl contains the cream cheese, rather than the cream cheese merely being positioned somewhere beside it.",
+          "main_nlu_demand": "argument-role reversal + contrastive relation reasoning"
+        }
+      ]
+    },
+    {
+      "task_id": 4,
+      "label": "I5",
+      "goal": "wine bottle on top of cabinet",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the wine bottle on top of the cabinet.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the wine bottle on the cabinet's upper surface.",
+          "main_nlu_demand": "possessive paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Pick up the wine bottle and leave it on the top surface of that cabinet.",
+          "main_nlu_demand": "anaphora + relational target"
+        },
+        {
+          "level": "L4",
+          "instruction": "Carry the wine bottle over to the cabinet and release it only after positioning it on the surface above the cabinet's front.",
+          "main_nlu_demand": "compositional spatial description"
+        },
+        {
+          "level": "L5",
+          "instruction": "Reposition the wine bottle so that, when the manipulation is complete, it is supported by the cabinet's highest horizontal surface rather than by the rack or table.",
+          "main_nlu_demand": "indirect target identification + contrastive grounding"
+        }
+      ]
+    },
+    {
+      "task_id": 5,
+      "label": "I6",
+      "goal": "plate in front of stove",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Push the plate to the front of the stove.",
+          "main_nlu_demand": "direct spatial semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Move the plate by pushing it until it is positioned in front of the stove.",
+          "main_nlu_demand": "paraphrase + result state"
+        },
+        {
+          "level": "L3",
+          "instruction": "Find the plate and push it toward the stove, stopping once it is in front of it.",
+          "main_nlu_demand": "two pronouns with different antecedents"
+        },
+        {
+          "level": "L4",
+          "instruction": "Without picking the plate up, move it across the surface until its final position is directly in front of the stove.",
+          "main_nlu_demand": "manner constraint + spatial goal"
+        },
+        {
+          "level": "L5",
+          "instruction": "Alter the plate's position by pushing rather than lifting it, ending with the plate on the near side of the stove instead of merely somewhere beside it.",
+          "main_nlu_demand": "manner reasoning + indirect spatial relation + contrast"
+        }
+      ]
+    },
+    {
+      "task_id": 6,
+      "label": "I7",
+      "goal": "stove on",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Turn on the stove.",
+          "main_nlu_demand": "direct state-change semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Switch the stove on.",
+          "main_nlu_demand": "lexical paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Go to the stove and activate it.",
+          "main_nlu_demand": "pronoun + predicate paraphrase"
+        },
+        {
+          "level": "L4",
+          "instruction": "Operate the stove's control so that the appliance changes from its inactive state to its active one.",
+          "main_nlu_demand": "possessive reference + state transition"
+        },
+        {
+          "level": "L5",
+          "instruction": "Change the state of the cooking appliance from off to on; the goal concerns activating it, not placing another object on its surface.",
+          "main_nlu_demand": "indirect entity reference + lexical ambiguity resolution + contrast"
+        }
+      ]
+    },
+    {
+      "task_id": 7,
+      "label": "I8",
+      "goal": "bowl on stove",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the bowl on the stove.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the bowl on top of the stove.",
+          "main_nlu_demand": "spatial paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Pick up the bowl, carry it to the stove, and leave it on that surface.",
+          "main_nlu_demand": "reference resolution"
+        },
+        {
+          "level": "L4",
+          "instruction": "Move the bowl from where it currently is to the stove and release it only once the stove is supporting it.",
+          "main_nlu_demand": "argument-role restructuring"
+        },
+        {
+          "level": "L5",
+          "instruction": "Arrange the scene so that the bowl ends up resting on the cooking appliance; the appliance itself need not be activated, but it must be the surface supporting the bowl.",
+          "main_nlu_demand": "indirect target + disambiguation of competing stove goal"
+        }
+      ]
+    },
+    {
+      "task_id": 8,
+      "label": "I9",
+      "goal": "bowl on top of cabinet",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Put the bowl on top of the cabinet.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Place the bowl on the cabinet's upper surface.",
+          "main_nlu_demand": "paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Pick up the bowl and set it down on top of that cabinet.",
+          "main_nlu_demand": "anaphora"
+        },
+        {
+          "level": "L4",
+          "instruction": "Carry the bowl toward the cabinet and leave what you are carrying on its uppermost surface.",
+          "main_nlu_demand": "two references with different antecedents"
+        },
+        {
+          "level": "L5",
+          "instruction": "Change the bowl's location so that, after it has been released, the cabinet's top surface supports it rather than the stove or plate.",
+          "main_nlu_demand": "indirect relational goal + contrastive target reasoning"
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "label": "I10",
+      "goal": "middle drawer open",
+      "variants": [
+        {
+          "level": "L1",
+          "instruction": "Open the middle drawer.",
+          "main_nlu_demand": "direct semantics"
+        },
+        {
+          "level": "L2",
+          "instruction": "Pull the center drawer open.",
+          "main_nlu_demand": "lexical + positional paraphrase"
+        },
+        {
+          "level": "L3",
+          "instruction": "Locate the middle drawer and pull it outward until it is open.",
+          "main_nlu_demand": "reference + result state"
+        },
+        {
+          "level": "L4",
+          "instruction": "Of the drawers arranged vertically, identify the one between the others and leave that drawer in an open state.",
+          "main_nlu_demand": "relational referring expression"
+        },
+        {
+          "level": "L5",
+          "instruction": "Change the state of the drawer that is neither the uppermost nor the lowest one, leaving that particular compartment open rather than either of its neighbors.",
+          "main_nlu_demand": "negation + relational identification + reference tracking"
+        }
+      ]
+    }
+  ]
+}
